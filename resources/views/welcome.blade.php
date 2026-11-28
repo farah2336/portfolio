@@ -238,15 +238,29 @@
                         </div>
 
                         <!-- GitHub Link Button -->
-                        <div>
-                            <a href="{{ $project->github_url ?? '#' }}" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 bg-[#BF573F] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#A3432C] transition-all duration-300 shadow-sm group/btn">
+                            {{-- <a href="{{ $project->github_url ?? '#' }}" target="_blank" class="inline-flex items-center justify-center px-5 py-2.5 bg-[#BF573F] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#A3432C] transition-all duration-300 shadow-sm group/btn">
                                 <span>View Project</span>
-                            </a>
+                            </a> --}}
+                            <!-- Project Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            @if(!empty($project->live_url))
+                                <a href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center px-5 py-2.5 bg-[#BF573F] text-white text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-[#A3432C] transition-all duration-300 shadow-sm">
+                                    <span>Live Demo</span>
+                                </a>
+                            @endif
+
+                            @if(!empty($project->github_url))
+                                <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center px-5 py-2.5 {{ !empty($project->live_url) ? 'border border-[#8B5E34] text-[#8B5E34] hover:bg-[#EFE9DF]' : 'bg-[#BF573F] text-white hover:bg-[#A3432C]' }} text-xs font-bold uppercase tracking-wider rounded-lg transition-all duration-300 shadow-sm">
+                                    <span>{{ !empty($project->live_url) ? 'GitHub' : 'View Project' }}</span>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
             @empty
-                <p class="text-gray-500">Koi project mojood nahi hai.</p>
+                <p class="text-gray-500">No Projects add.</p>
             @endforelse
         </div>
 
