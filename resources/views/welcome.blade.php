@@ -101,7 +101,7 @@
                 <a href="#about" class="nav-link hover:text-[#8B5E34] transition-colors py-1">About</a>
                 <a href="#projects" class="nav-link hover:text-[#8B5E34] transition-colors py-1">Projects</a>
                 <a href="#skills" class="nav-link hover:text-[#8B5E34] transition-colors py-1">Skills</a>
-                @php
+                {{-- @php
                     $settings = \App\Models\Setting::latest()->first();
                 @endphp
                     @if(!empty($settings && $settings->resume_path))
@@ -110,7 +110,10 @@
                         </a>
                     @else
                         <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Resume not uploaded</span>
-                    @endif
+                    @endif --}}
+                <a href="{{ asset('storage/resumes/Farah Manzoor.pdf') }}" target="_blank" class="nav-link hover:text-[#8B5E34] transition-colors py-1">
+                            Resume
+                        </a>
                 <a href="#contact" class="nav-link hover:text-[#8B5E34] transition-colors py-1">Contact</a>
             </div>
 
@@ -490,16 +493,19 @@
                         <li><a href="#projects" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">Selected Works</a></li>
                         <li><a href="#skills" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">Tech Stack</a></li>
                         <li><a href="#about" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">About Me</a></li>
-                        @php
+                        {{-- @php
                             $settings = \App\Models\Setting::latest()->first();
                         @endphp
                             @if(!empty($settings && $settings->resume_path))
-                                <a href="{{ asset('storage/' . $settings->resume_path) }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
+                                <a href="{{ asset('storage/resumes/Farah Manzoor.pdf' . $settings->resume_path) }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
                                     Resume
                                 </a>
                             @else
                                 <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Resume not uploaded</span>
-                            @endif
+                            @endif --}}
+                            <a href="{{ asset('storage/resumes/Farah Manzoor.pdf') }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
+                                    Resume
+                            </a>
                         <li><a href="#contact" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">Contact Form</a></li>
                     </ul>
                 </div>
