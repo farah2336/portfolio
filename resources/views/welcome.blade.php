@@ -111,9 +111,6 @@
                     @else
                         <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Resume not uploaded</span>
                     @endif
-                {{-- <a href="{{ asset('storage/resumes/Farah Manzoor.pdf') }}" target="_blank" class="nav-link hover:text-[#8B5E34] transition-colors py-1">
-                            Resume
-                        </a> --}}
                 <a href="#contact" class="nav-link hover:text-[#8B5E34] transition-colors py-1">Contact</a>
             </div>
 
@@ -497,15 +494,12 @@
                             $settings = \App\Models\Setting::latest()->first();
                         @endphp
                             @if(!empty($settings && $settings->resume_path))
-                                <a href="{{ asset('storage/resumes/Farah Manzoor.pdf' . $settings->resume_path) }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
+                                <a href="{{ asset('storage/' . $settings->resume_path) }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
                                     Resume
                                 </a>
                             @else
                                 <span class="text-xs text-gray-400 font-medium uppercase tracking-wider">Resume not uploaded</span>
                             @endif
-                            {{-- <a href="{{ asset('storage/resumes/Farah Manzoor.pdf') }}" target="_blank" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">
-                                    Resume
-                            </a> --}}
                         <li><a href="#contact" class="text-[#1A1A1A] hover:text-[#8B5E34] font-semibold transition-colors block">Contact Form</a></li>
                     </ul>
                 </div>
